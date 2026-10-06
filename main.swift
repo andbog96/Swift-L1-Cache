@@ -111,7 +111,7 @@ final class Probe {
     }
 
     func capacity() -> Int? {
-        // Предварительная нагрузка уменьшает влияние разгона частоты.
+        // Предварительная нагрузка уменьшает влияние разгона частоты
         let warmup = clock.now
 
         repeat {
@@ -188,7 +188,6 @@ final class Probe {
             count: offsets.count
         )
 
-        // base -> base + offset -> следующая случайная base.
         for _ in 0..<3 {
             let permutation = (0..<groups).shuffled()
             let tests = offsets.indices.shuffled()
@@ -347,6 +346,9 @@ final class Probe {
         }
 
         print("\nРезультат:")
+        defer {
+            print("Checksum:", checksum)
+        }
 
         guard let size = capacity() else {
             print("Объём L1D не определён")
